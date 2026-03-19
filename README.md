@@ -127,6 +127,32 @@ The command format is :
    ros2 run ydlidar_ros2_driver ydlidar_ros2_driver_client or ros2 topic echo /scan
    ```
 
+##### One-command 2D SLAM (YDLIDAR + slam_toolbox + RViz)
+
+Install required packages first:
+```
+sudo apt update
+sudo apt install ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server
+```
+
+Launch all components with one command:
+```
+source /opt/ros/jazzy/setup.bash
+source ./install/setup.bash
+ros2 launch ydlidar_ros2_driver ydlidar_slam_launch.py
+```
+
+Save map:
+```
+ros2 run nav2_map_server map_saver_cli -f ~/ydlidar_map
+```
+
+If your device behaves like S2PRO, start with:
+```
+ros2 launch ydlidar_ros2_driver ydlidar_slam_launch.py \
+  lidar_params_file:=/home/$USER/ydlidar/ydlidar_ros2_driver/params/X2.yaml
+```
+
 #####  Launch file introduction
 
 The driver offers users a wealth of options when using different launch file. The launch file directory    
@@ -138,6 +164,7 @@ is `"ydlidar_ros2_ws/src/ydlidar_ros2_driver/launch"`. All launch files are list
 | ydlidar.py         | Connect to defualt paramters<br/>Publish LaserScan message on `scan` topic |
 | ydlidar_launch.py         | Connect ydlidar.yaml Lidar specified by configuration parameters<br/>Publish LaserScan message on `scan` topic |
 | ydlidar_launch_view.py         | Connect ydlidar.yaml Lidar specified by configuration parameters and setup RVIZ<br/>Publish LaserScan message on `scan` topic |
+| ydlidar_slam_launch.py         | Start YDLIDAR driver + static TF + slam_toolbox + RViz for 2D mapping |
 
 
 
@@ -187,8 +214,6 @@ More paramters details, see [here](details.md)
 ![Development Path](images/EAI.png)
 
 If you have any extra questions, please feel free to [contact us](http://www.ydlidar.cn/cn/contact)
-
-
 
 
 
